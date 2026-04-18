@@ -1,0 +1,103 @@
+{
+  "host": "Apple M4 (Mac16,12, 32GB, macOS Darwin 25.4.0)",
+  "coremltools": "9.0",
+  "input_shape": [1, 3, 512, 512],
+  "mlpackage": "hawp_v2_512.mlpackage",
+  "latency": [
+    {
+      "compute_units": "ALL (scheduler picks ANE)",
+      "iters": 30,
+      "mean_ms": 15.97,
+      "p50_ms": 15.86,
+      "p90_ms": 16.56,
+      "p99_ms": 16.96,
+      "min_ms": 15.36,
+      "max_ms": 17.05
+    },
+    {
+      "compute_units": "CPU_AND_NE",
+      "iters": 30,
+      "mean_ms": 15.67,
+      "p50_ms": 15.68,
+      "p90_ms": 15.97,
+      "p99_ms": 16.17,
+      "min_ms": 15.32,
+      "max_ms": 16.18
+    },
+    {
+      "compute_units": "CPU_AND_GPU",
+      "iters": 30,
+      "mean_ms": 39.98,
+      "p50_ms": 39.92,
+      "p90_ms": 41.30,
+      "p99_ms": 41.93,
+      "min_ms": 38.44,
+      "max_ms": 41.98
+    },
+    {
+      "compute_units": "CPU_ONLY",
+      "iters": 30,
+      "mean_ms": 84.06,
+      "p50_ms": 83.96,
+      "p90_ms": 91.86,
+      "p99_ms": 95.33,
+      "min_ms": 70.22,
+      "max_ms": 96.41
+    }
+  ],
+  "dispatch": {
+    "source": "coremltools MLComputePlan (compiled with xcrun coremlc)",
+    "total_ops": 1376,
+    "const_ops": 1053,
+    "non_const_ops": 323,
+    "non_const_on_ane": 322,
+    "non_const_on_cpu": 1,
+    "ane_fraction_of_compute": "99.7%",
+    "op_types_on_ane": {
+      "conv": 123,
+      "relu": 106,
+      "add": 41,
+      "batch_norm": 31,
+      "max_pool": 9,
+      "upsample_nearest_neighbor": 8,
+      "concat": 2,
+      "sub": 1,
+      "mul": 1
+    },
+    "op_types_on_cpu": {
+      "cast": 1
+    }
+  },
+  "parity_vs_pytorch": [
+    {
+      "image": "tecs_el04.png",
+      "orig_size": [3568, 2337],
+      "pytorch_lines": 1000,
+      "coreml_lines": 1000,
+      "line_count_delta_pct": 0.0,
+      "endpoint_delta_px_median": 0.017,
+      "endpoint_delta_px_max": 0.051,
+      "notes": "capped at 1000 lines both sides; endpoints match to sub-pixel precision"
+    },
+    {
+      "image": "tecs_c10.png",
+      "orig_size": [3664, 2337],
+      "pytorch_lines": 1000,
+      "coreml_lines": 1000,
+      "line_count_delta_pct": 0.0,
+      "endpoint_delta_px_median": 0.020,
+      "endpoint_delta_px_max": 210.749,
+      "notes": "max delta is a sort-tie at the 1000-line cap, not an accuracy regression"
+    },
+    {
+      "image": "telefono.png",
+      "orig_size": [1086, 1168],
+      "pytorch_lines": 244,
+      "coreml_lines": 231,
+      "line_count_delta_pct": 5.3,
+      "endpoint_delta_px_median": 0.008,
+      "endpoint_delta_px_max": 83.844,
+      "notes": "13 lines near the score threshold rounded differently under FP16; median and sub-pixel stability unaffected"
+    }
+  ]
+}
